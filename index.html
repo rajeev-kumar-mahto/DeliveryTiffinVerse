@@ -1,13 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
-    <title>Admin Starter</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiffinVerse Restaurant</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #fff8ef; color: #222; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 8%; background: #fff; }
+    .logo { font-size: 24px; font-weight: bold; color: #e85d04; }
+    nav a { margin-left: 20px; color: #333; text-decoration: none; }
+    .hero { min-height: 420px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; padding: 40px 8%; background: #f9bd67; }
+    .hero h1 { margin: 0 0 12px; font-size: 48px; }
+    .hero p { font-size: 18px; }
+    .hero img { width: 100%; max-height: 330px; object-fit: cover; border-radius: 16px; }
+    .button { display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 8px; background: #e85d04; color: white; text-decoration: none; }
+    section { padding: 50px 8%; }
+    h2 { text-align: center; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px #ddd; }
+    .card h3 { margin-bottom: 6px; }
+    .price { color: #e85d04; font-weight: bold; }
+    footer { padding: 20px; text-align: center; background: #222; color: white; }
+    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero h1 { font-size: 36px; } nav a { margin-left: 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TiffinVerse</div>
+    <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Fresh Food, Delivered Happy</h1>
+        <p>Homemade meals made with fresh ingredients and lots of love.</p>
+        <a class="button" href="#menu">View Menu</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Delicious restaurant meal">
+    </div>
+
+    <section id="menu">
+      <h2>Popular Dishes</h2>
+      <div class="menu">
+        <article class="card"><h3>Veg Thali</h3><p>Rice, roti, dal, seasonal vegetables and curd.</p><div class="price">₹180</div></article>
+        <article class="card"><h3>Paneer Butter Masala</h3><p>Soft paneer in a rich creamy tomato gravy.</p><div class="price">₹220</div></article>
+        <article class="card"><h3>Biryani</h3><p>Fragrant rice cooked with spices and vegetables.</p><div class="price">₹160</div></article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Us</h2>
+      <p style="text-align:center; max-width:700px; margin:auto;">We serve healthy, tasty tiffins prepared fresh every day. Our goal is to bring comfort food to your doorstep.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p style="text-align:center;">Call: +91 98765 43210<br>Email: hello@tiffinverse.com</p>
+    </section>
+  </main>
+
+  <footer>© 2026 TiffinVerse. All rights reserved.</footer>
+</body>
 </html>
