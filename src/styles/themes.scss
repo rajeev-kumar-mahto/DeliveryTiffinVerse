@@ -1,0 +1,462 @@
+@use "sass:map";
+
+$asb-palettes: (
+  "blue": (
+    primary: #2563eb,
+    rgb: (
+      37,
+      99,
+      235,
+    ),
+    hover: #1d4ed8,
+    sidebar: #f5f8ff,
+    sidebar-dark: #141d2e,
+    accent: #0ea5e9,
+  ),
+  "indigo": (
+    primary: #4f46e5,
+    rgb: (
+      79,
+      70,
+      229,
+    ),
+    hover: #4338ca,
+    sidebar: #f5f6fe,
+    sidebar-dark: #171a33,
+    accent: #8b5cf6,
+  ),
+  "violet": (
+    primary: #7c3aed,
+    rgb: (
+      124,
+      58,
+      237,
+    ),
+    hover: #6d28d9,
+    sidebar: #f7f4fe,
+    sidebar-dark: #1e1836,
+    accent: #a855f7,
+  ),
+  "purple": (
+    primary: #9333ea,
+    rgb: (
+      147,
+      51,
+      234,
+    ),
+    hover: #7e22ce,
+    sidebar: #faf4fe,
+    sidebar-dark: #221633,
+    accent: #d946ef,
+  ),
+  "pink": (
+    primary: #db2777,
+    rgb: (
+      219,
+      39,
+      119,
+    ),
+    hover: #be185d,
+    sidebar: #fdf3f8,
+    sidebar-dark: #2e1424,
+    accent: #f472b6,
+  ),
+  "rose": (
+    primary: #e11d48,
+    rgb: (
+      225,
+      29,
+      72,
+    ),
+    hover: #be123c,
+    sidebar: #fdf3f5,
+    sidebar-dark: #2e1520,
+    accent: #fb7185,
+  ),
+  "red": (
+    primary: #dc2626,
+    rgb: (
+      220,
+      38,
+      38,
+    ),
+    hover: #b91c1c,
+    sidebar: #fdf4f4,
+    sidebar-dark: #2e1616,
+    accent: #f97316,
+  ),
+  "orange": (
+    primary: #ea580c,
+    rgb: (
+      234,
+      88,
+      12,
+    ),
+    hover: #c2410c,
+    sidebar: #fdf6f2,
+    sidebar-dark: #2e1d12,
+    accent: #f59e0b,
+  ),
+  "amber": (
+    primary: #d97706,
+    rgb: (
+      217,
+      119,
+      6,
+    ),
+    hover: #b45309,
+    sidebar: #fdf9f0,
+    sidebar-dark: #2b2110,
+    accent: #ea580c,
+  ),
+  "yellow": (
+    primary: #ca8a04,
+    rgb: (
+      202,
+      138,
+      4,
+    ),
+    hover: #a16207,
+    sidebar: #fdfbf0,
+    sidebar-dark: #2a2510,
+    accent: #65a30d,
+  ),
+  "lime": (
+    primary: #65a30d,
+    rgb: (
+      101,
+      163,
+      13,
+    ),
+    hover: #4d7c0f,
+    sidebar: #f8fbf1,
+    sidebar-dark: #1d2610,
+    accent: #16a34a,
+  ),
+  "green": (
+    primary: #16a34a,
+    rgb: (
+      22,
+      163,
+      74,
+    ),
+    hover: #15803d,
+    sidebar: #f3fbf6,
+    sidebar-dark: #122619,
+    accent: #84cc16,
+  ),
+  "emerald": (
+    primary: #059669,
+    rgb: (
+      5,
+      150,
+      105,
+    ),
+    hover: #047857,
+    sidebar: #f2fbf8,
+    sidebar-dark: #10241e,
+    accent: #10b981,
+  ),
+  "teal": (
+    primary: #0d9488,
+    rgb: (
+      13,
+      148,
+      136,
+    ),
+    hover: #0f766e,
+    sidebar: #f2fbfa,
+    sidebar-dark: #102424,
+    accent: #14b8a6,
+  ),
+  "cyan": (
+    primary: #0891b2,
+    rgb: (
+      8,
+      145,
+      178,
+    ),
+    hover: #0e7490,
+    sidebar: #f2fafc,
+    sidebar-dark: #10242a,
+    accent: #0d9488,
+  ),
+  "sky": (
+    primary: #0284c7,
+    rgb: (
+      2,
+      132,
+      199,
+    ),
+    hover: #0369a1,
+    sidebar: #f2f9fd,
+    sidebar-dark: #12242f,
+    accent: #2563eb,
+  ),
+  "slate": (
+    primary: #475569,
+    rgb: (
+      71,
+      85,
+      105,
+    ),
+    hover: #334155,
+    sidebar: #f6f7f9,
+    sidebar-dark: #1b2027,
+    accent: #64748b,
+  ),
+  "zinc": (
+    primary: #52525b,
+    rgb: (
+      82,
+      82,
+      91,
+    ),
+    hover: #3f3f46,
+    sidebar: #f7f7f8,
+    sidebar-dark: #1e1e22,
+    accent: #71717a,
+  ),
+  "charcoal": (
+    primary: #1f2937,
+    rgb: (
+      31,
+      41,
+      55,
+    ),
+    hover: #111827,
+    sidebar: #f4f5f6,
+    sidebar-dark: #1f2937,
+    accent: #4b5563,
+  ),
+  "forest": (
+    primary: #166534,
+    rgb: (
+      22,
+      101,
+      52,
+    ),
+    hover: #14532d,
+    sidebar: #f3f8f4,
+    sidebar-dark: #12241a,
+    accent: #65a30d,
+  ),
+  "ocean": (
+    primary: #0369a1,
+    rgb: (
+      3,
+      105,
+      161,
+    ),
+    hover: #075985,
+    sidebar: #f2f8fc,
+    sidebar-dark: #10222e,
+    accent: #0891b2,
+  ),
+  "sunset": (
+    primary: #c2410c,
+    rgb: (
+      194,
+      65,
+      12,
+    ),
+    hover: #9a3412,
+    sidebar: #fdf5f2,
+    sidebar-dark: #2a1a12,
+    accent: #db2777,
+  ),
+);
+
+@each $id, $tokens in $asb-palettes {
+  [data-palette="#{$id}"] {
+    --tblr-primary: #{map.get($tokens, primary)};
+    --tblr-primary-rgb: #{map.get($tokens, rgb)};
+    --tblr-primary-darken: #{map.get($tokens, hover)};
+    --tblr-primary-fg: #ffffff;
+    --tblr-link-color: #{map.get($tokens, primary)};
+    --tblr-link-hover-color: #{map.get($tokens, hover)};
+    --asb-primary: #{map.get($tokens, primary)};
+    --asb-chart-accent: #{map.get($tokens, accent)};
+    /* Default sidebar: the palette's light sidebar in light mode,
+       its dark sidebar in dark mode. */
+    --asb-sidebar-bg: #{map.get($tokens, sidebar)};
+  }
+
+  [data-bs-theme="dark"][data-palette="#{$id}"] {
+    --asb-sidebar-bg: #{map.get($tokens, sidebar-dark)};
+  }
+}
+
+/* Dark mode + charcoal: the near-black primary would vanish on dark surfaces,
+   so it lifts to light grey with dark text (buttons, links, badges). */
+[data-bs-theme="dark"][data-palette="charcoal"] {
+  --tblr-primary: #9ca3af;
+  --tblr-primary-rgb: 156, 163, 175;
+  --tblr-primary-darken: #d1d5db;
+  --tblr-primary-fg: #111827;
+  --tblr-link-color: #9ca3af;
+  --tblr-link-hover-color: #d1d5db;
+  --asb-primary: #9ca3af;
+}
+
+$asb-fonts: (
+  "inter": (
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif,
+  ),
+  "roboto": (
+    "Roboto",
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif,
+  ),
+  "poppins": (
+    "Poppins",
+    "Inter",
+    system-ui,
+    sans-serif,
+  ),
+  "nunito": (
+    "Nunito",
+    "Inter",
+    system-ui,
+    sans-serif,
+  ),
+  "manrope": (
+    "Manrope",
+    "Inter",
+    system-ui,
+    sans-serif,
+  ),
+  "ibm-plex-sans": (
+    "IBM Plex Sans",
+    "Inter",
+    system-ui,
+    sans-serif,
+  ),
+  "source-sans-3": (
+    "Source Sans 3",
+    "Inter",
+    system-ui,
+    sans-serif,
+  ),
+  "system": (
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif,
+  ),
+);
+
+@each $id, $stack in $asb-fonts {
+  [data-font="#{$id}"] {
+    --tblr-font-sans-serif: #{$stack};
+    --tblr-body-font-family: #{$stack};
+  }
+}
+
+body {
+  font-family: var(--tblr-body-font-family);
+}
+
+/* Sidebar nav: light sidebar in light mode, dark sidebar in dark mode.
+   Active item in both modes: a soft tonal fill that matches the sidebar,
+   semibold text and a charcoal icon — no edge bar, no heavy pill. Hover is the
+   same fill at half strength, so it stays visibly lighter than active. */
+.asb-sidebar .nav-link:hover {
+  background: rgb(0 0 0 / 0.035);
+  color: #111827;
+}
+
+.asb-sidebar .nav-link.active {
+  background: rgb(0 0 0 / 0.07);
+  color: #111827;
+  font-weight: 600;
+}
+
+.asb-sidebar .nav-link.active:hover {
+  background: rgb(0 0 0 / 0.07);
+}
+
+.asb-sidebar .nav-link.active svg {
+  color: #1f2937;
+}
+
+[data-bs-theme="dark"] .asb-sidebar .nav-link:hover {
+  background: rgb(255 255 255 / 0.05);
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .asb-sidebar .nav-link.active {
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+[data-bs-theme="dark"] .asb-sidebar .nav-link.active:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+[data-bs-theme="dark"] .asb-sidebar .nav-link.active svg {
+  color: #ffffff;
+}
+
+[data-density="comfortable"] {
+  --asb-density: comfortable;
+}
+
+[data-density="compact"] {
+  --asb-density: compact;
+  --tblr-card-spacer-y: 0.75rem;
+  --tblr-card-spacer-x: 1rem;
+}
+
+[data-density="compact"] .card-body {
+  padding: 0.75rem 1rem;
+}
+
+[data-density="compact"] .card-header {
+  padding: 0.5rem 1rem;
+}
+
+[data-density="compact"] .table > :not(caption) > * > * {
+  padding: 0.375rem 0.5rem;
+}
+
+[data-density="compact"] .asb-content {
+  padding: 1rem;
+}
+
+[data-density="compact"] .asb-sidebar .nav-link {
+  padding: 0.375rem 0.75rem;
+}
+
+[data-density="compact"] .asb-sidebar .brand {
+  padding: 0.75rem 1.5rem;
+}
+
+/* Per-table density: a DataTable sets data-density on its own scroll
+   container, overriding the global appearance density for that table only.
+   Scoped to the container so it beats the global [data-density] rules. */
+.asb-table-scroll[data-density="compact"] .table > :not(caption) > * > * {
+  padding: 0.375rem 0.5rem;
+}
+
+.asb-table-scroll[data-density="comfortable"] .table > :not(caption) > * > * {
+  padding: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
